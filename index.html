@@ -1,40 +1,625 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>心考笔记</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心考笔记｜心理咨询师备考陪伴</title>
+<meta name="description" content="心考笔记：心理咨询师备考经验、考点拆解、人物心理分析与真实备考日记，配套心考刷题小程序。">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心考笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="心考笔记｜心理咨询师备考陪伴">
+<meta property="og:description" content="一边备考，一边把心理学变成自己的东西。6 个栏目、真实备考笔记与配套「心考刷题」小程序。">
+<!-- 部署到正式域名后，把 og:url / og:image 改为绝对地址（如 https://你的域名/xinkao/） -->
+<meta property="og:image" content="../assets/avatar.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/avatar.png">
 <style>
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-         max-width: 680px; margin: 56px auto; padding: 0 20px; line-height: 1.7; color: #1f2328; }
-  h1 { font-size: 26px; margin-bottom: 4px; }
-  .sub { color: #57606a; font-size: 14px; margin-bottom: 32px; }
-  .card { display: block; padding: 18px 20px; margin: 14px 0;
-          border: 1px solid #d0d7de; border-radius: 10px;
-          text-decoration: none; color: #1f6feb; }
-  .card:hover { background: #f6f8fa; }
-  .card b { font-size: 17px; }
-  .card span { display: block; color: #57606a; font-size: 13px; margin-top: 4px; }
-  .soon { opacity: .55; }
-  .soon em { background: #eaeef2; color: #57606a; font-style: normal;
-             font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
-  footer { margin-top: 40px; color: #8c959f; font-size: 12px; }
+/* 视觉基准：克制用色（近黑白灰 + 极少量品牌蓝）、大面积留白、标题大而重、轻阴影无重色块 */
+:root{
+  --blue:#2E7CF6;--blue-dark:#1D66DB;
+  --ink:#1B2430;--ink-2:#334054;--sub:#6B7688;--mute:#98A3B3;
+  --line:#EBEEF4;--line-soft:#F2F4F8;--bg:#F7F8FB;--card:#FFFFFF;--radius:14px;
+  --shadow:0 1px 2px rgba(20,32,56,.03),0 10px 30px rgba(20,32,56,.045);
+  --shadow-sm:0 1px 2px rgba(20,32,56,.025),0 4px 16px rgba(20,32,56,.035);
+  --shadow-hover:0 8px 28px rgba(20,32,56,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#F7F9FE 0%,#F3F7FD 48%,#F8FAFF 100%);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+footer :focus-visible{outline-color:#8DBBFF}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* 顶栏：参考有道笔记，logo 在左、导航居中、右侧轻入口 */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(20,32,56,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:78px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.2px;color:var(--ink)}
+.brand img{width:44px;height:44px;border-radius:11px}
+.brand small{display:block;font-size:11.5px;color:var(--mute);font-weight:400;line-height:1.2;letter-spacing:0}
+nav{display:flex;align-items:center;justify-content:center;gap:32px;font-size:14px;color:var(--sub)}
+nav a{padding:6px 2px;transition:color .15s}
+nav a:hover{color:var(--blue)}
+.hd-act{justify-self:end}
+.hd-act .btn{padding:8px 16px;font-size:13px;border-radius:8px}
+
+/* 按钮：蓝色只留给主操作 */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:10px;font-size:15px;font-weight:500;transition:.18s;white-space:nowrap}
+.btn-main{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(46,124,246,.18)}
+.btn-main:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 6px 16px rgba(46,124,246,.22)}
+.btn-ghost{background:#fff;color:var(--ink-2);border:1px solid #E3E8F0}
+.btn-ghost:hover{border-color:#C9D3E2;color:var(--ink);background:#FAFBFD}
+.btn-outline{background:rgba(255,255,255,.6);color:var(--blue);border:1px solid #BBD4FF}
+.btn-outline:hover{background:#EEF4FF;border-color:var(--blue)}
+
+/* Hero：蓝色背景图 + 白色大标题，借鉴有道笔记的蓝色进入页 */
+.hero{padding:92px 0 86px;background:#1E5FD8 url('../assets/hero-blue.png') center/cover no-repeat;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero-grid{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:center}
+.badge{display:inline-block;padding:7px 15px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;font-size:12.5px;font-weight:500;margin-bottom:24px}
+.hero h1{font-size:44px;line-height:1.29;font-weight:700;letter-spacing:-1px;margin-bottom:20px;color:#fff}
+.hero p{font-size:15.5px;color:rgba(255,255,255,.9);max-width:620px;line-height:1.95;margin-bottom:32px}
+.hero .btn-main{background:#fff;color:#1D66DB;box-shadow:0 4px 16px rgba(10,32,90,.16)}
+.hero .btn-main:hover{background:#F3F7FF;color:#1554C4;box-shadow:0 8px 22px rgba(10,32,90,.22)}
+.hero .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.38)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6);color:#fff}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-side{text-align:center}
+.gzh-hover{position:relative;display:inline-block;cursor:pointer}
+.gzh-icon{width:224px;height:224px;border:0;display:block;transition:.2s;filter:drop-shadow(0 10px 22px rgba(10,32,90,.22))}
+.gzh-hover:hover .gzh-icon,.gzh-hover:focus .gzh-icon{transform:translateY(-2px);filter:drop-shadow(0 14px 28px rgba(10,32,90,.3))}
+.gzh-pop{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%) translateY(-4px);width:152px;padding:10px 10px 9px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(20,40,80,.12);text-align:center;opacity:0;visibility:hidden;transition:.18s;z-index:20}
+.gzh-pop::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.gzh-hover:hover .gzh-pop,.gzh-hover:focus .gzh-pop,.gzh-hover:focus-within .gzh-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.gzh-pop img{width:116px;height:116px;border-radius:6px;display:block;margin:0 auto}
+.gzh-pop strong{display:block;font-size:12px;color:var(--ink);margin-top:7px;line-height:1.3}
+.gzh-pop span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+.hero-side .id{display:inline-block;margin-top:2px;padding:5px 16px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(10,32,90,.18);transition:opacity .18s}
+.hero-side .id strong{color:#fff;font-weight:700}
+.gzh-hover:hover~.id,.gzh-hover:focus~.id,.gzh-hover:focus-within~.id{opacity:0}
+
+/* 区块标题：大黑粗 + 浅灰说明 */
+section{padding:84px 0}
+.band{background:linear-gradient(180deg,#E2EDFF 0%,#EDF4FF 100%);border-top:1px solid rgba(46,124,246,.1)}
+#consult.band{background:linear-gradient(180deg,#EAF2FF 0%,#F3F8FF 100%)}
+.sec-head{margin-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sec-head h2{font-size:28px;font-weight:700;letter-spacing:-.6px;color:var(--ink)}
+.sec-head p{font-size:14.5px;color:var(--sub);margin-top:8px}
+.sec-count{font-size:12.5px;color:var(--blue);background:#EEF4FF;border:1px solid #DCE9FF;padding:6px 15px;border-radius:999px;white-space:nowrap}
+
+/* 栏目：白色轻卡片 + 深色实景封面 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cat{background:var(--card);border:1px solid rgba(20,32,56,.05);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.cat:hover{border-color:rgba(46,124,246,.2);transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.cat-cover{height:184px;background:#162844;position:relative;overflow:hidden}
+.cat-cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+.cat-plain{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#EAF2FF,#F4F8FF)}
+.cat-plain span{font-size:46px;font-weight:700;color:#B7D2FF;letter-spacing:-2px}
+.cat-body{padding:20px 22px 19px;flex:1;display:flex;flex-direction:column}
+.cat-body h3{font-size:17.5px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.cat-body p{font-size:14px;color:var(--sub);flex:1;line-height:1.75}
+.cat-foot{margin-top:17px;padding-top:13px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.cat-foot a{color:var(--blue);font-weight:600}
+.cat-foot a:hover{text-decoration:underline}
+
+/* 精选文章：左侧标签悬停自动切换 + 右侧封面图墙；悬停卡片自身放大突出 */
+.picks-layout{display:grid;grid-template-columns:214px 1fr;gap:20px;align-items:start}
+.tag-rail{background:var(--card);border:1px solid rgba(20,32,56,.05);border-radius:16px;box-shadow:var(--shadow-sm);padding:12px 10px;position:sticky;top:92px}
+.rail-title{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.5px;padding:6px 12px 10px}
+.tag{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:inherit;font-size:14px;color:var(--sub);background:none;border:0;border-radius:9px;padding:11px 13px;cursor:pointer;text-align:left;transition:.15s}
+.tag:hover{background:#F2F6FD;color:var(--ink)}
+.tag.active{background:#EEF4FF;color:var(--blue);font-weight:600}
+.tag em{font-style:normal;font-size:11.5px;color:var(--mute);font-weight:400}
+.tag.active em{color:var(--blue)}
+/* 入场位移用独立 translate 属性，避免与悬停的 transform 放大冲突 */
+@keyframes flyInLeft{from{opacity:0;translate:-52px 0}to{opacity:1;translate:0 0}}
+@keyframes flyInRight{from{opacity:0;translate:52px 0}to{opacity:1;translate:0 0}}
+/* 参考有道笔记：按浏览方向整组同步从一侧飞入（从上往下→从右往左，从下往上→从左往右） */
+.pick.fly-in.from-left,.pick.fly-in.from-right{animation-duration:1.5s;animation-timing-function:cubic-bezier(.16,.84,.3,1);animation-fill-mode:both}
+.pick.fly-in.from-left{animation-name:flyInLeft}
+.pick.fly-in.from-right{animation-name:flyInRight}
+.picks{background:var(--card);border:1px solid rgba(20,32,56,.05);border-radius:16px;box-shadow:var(--shadow-sm);padding:4px 26px}
+.pgroup{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.pgroup:last-child{border-bottom:0}
+.pg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:16px}
+.pg-head h3{font-size:18px;font-weight:700;color:var(--ink)}
+.pg-no{font-size:12px;color:var(--blue);font-weight:700;margin-right:9px;letter-spacing:.4px}
+.pg-meta{font-size:12.5px;color:var(--mute)}
+.pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pick{background:#FAFBFD;border:1px solid #EDF0F6;border-radius:12px;overflow:hidden;position:relative;z-index:0;transition:transform .26s cubic-bezier(.22,.85,.28,1),box-shadow .26s ease,border-color .26s ease,background .26s ease}
+.pick:hover{z-index:3;background:#fff;border-color:#9CC3FF;box-shadow:0 16px 36px rgba(26,76,168,.15);transform:translateY(-4px) scale(1.03)}
+.pick-img{display:block;aspect-ratio:900/588;overflow:hidden;background:#E9EFF8}
+.pick-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pick-info{padding:14px 16px 15px}
+.pick .k{font-size:11px;color:var(--blue);background:#EEF4FF;padding:3px 9px;border-radius:5px;display:inline-block;margin-bottom:7px}
+.pick .t{display:block;font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink)}
+.pick .t a:hover{color:var(--blue)}
+.pick .s{font-size:13px;color:var(--sub);margin-top:5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick .go{display:inline-block;font-size:12.5px;color:var(--blue);margin-top:9px;font-weight:600}
+.pick .go:hover{text-decoration:underline}
+.pick[hidden]{display:none}
+.more{font:inherit;font-size:13px;color:var(--blue);background:none;border:0;padding:13px 0 2px;cursor:pointer;transition:.15s}
+.more:hover{text-decoration:underline}
+.empty{padding:24px 0;text-align:center;font-size:14px;color:var(--sub)}
+
+/* 工具与信息面板 */
+.tool{background:var(--card);border:1px solid rgba(20,32,56,.05);border-radius:18px;box-shadow:var(--shadow);padding:36px}
+.tool-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.tool-top h3{font-size:24px;font-weight:700;letter-spacing:-.3px}
+.tool-top p{font-size:14.5px;color:var(--sub);margin-top:6px}
+.fn-wrap{background:#EEF5FF url('../assets/tool-bg.png') center/cover no-repeat;border:1px solid #DFEBFF;border-radius:14px;padding:18px;margin-bottom:22px}
+.fn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fn{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);border-radius:12px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,80,170,.05);transition:.18s;backdrop-filter:blur(4px)}
+.fn:hover{border-color:#BBD4FF;background:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,80,170,.1)}
+.fn b{display:block;font-size:16px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.fn span{font-size:13.5px;color:var(--sub);line-height:1.65;display:block}
+.entry{background:#F7F9FE;border:1px solid #E9EFF9;border-radius:12px;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.entry > div{flex:1;min-width:260px}
+.entry strong{font-size:14.5px;font-weight:600;color:var(--ink)}
+.entry span{font-size:14px;color:var(--sub)}
+.entry-sub{margin-top:12px;background:#fff}
+.qr-inline img{width:112px;height:112px;border:1px solid var(--line);border-radius:8px;object-fit:contain;background:#fff;flex:none}
+.tool-brand{display:flex;align-items:center;gap:16px}
+.tool-brand img{border-radius:14px;border:1px solid var(--line);flex:none}
+.qr .btn{margin-top:16px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+.panel{background:var(--card);border:1px solid rgba(20,32,56,.05);border-radius:16px;box-shadow:var(--shadow-sm);padding:32px;display:flex;flex-direction:column;transition:transform .24s cubic-bezier(.22,.85,.28,1),box-shadow .24s ease,border-color .24s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+#about .panel.reveal{animation:panelIn .62s cubic-bezier(.22,.85,.28,1) both}
+#about .panel:hover{transform:translateY(-5px) scale(1.018);border-color:#C2D9FD;box-shadow:0 18px 40px rgba(30,80,170,.14);z-index:1}
+.panel h3{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.panel p,.panel li{font-size:15px;color:var(--sub);line-height:1.85}
+.panel ul{margin:10px 0 0 20px}
+.panel li{margin-bottom:9px}
+.panel strong{color:var(--ink);font-weight:600}
+.qr{text-align:center;align-items:center;justify-content:center}
+.qr img{width:156px;height:156px;border:1px solid var(--line);border-radius:12px;object-fit:contain;background:#fff}
+.qr p{font-size:13.5px;color:var(--sub);margin-top:14px}
+.notice{background:#F3F7FF;border-left:3px solid var(--blue);padding:14px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--sub);margin-top:auto;padding-top:14px;line-height:1.8}
+.panel > ul + .notice{margin-top:20px}
+.kv-list{list-style:none!important;margin:14px 0 0!important;padding:0!important;display:flex;flex-direction:column;gap:9px}
+.kv-list li{margin:0!important;background:#F3F7FF;border:1px solid #E6EEFC;border-radius:9px;padding:10px 14px;font-size:14.5px;line-height:1.65}
+
+/* 关注公众号弹窗 */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-mask{position:absolute;inset:0;background:rgba(12,28,60,.5);backdrop-filter:blur(3px)}
+.modal-box{position:relative;background:#fff;border-radius:16px;padding:28px 34px 26px;text-align:center;box-shadow:0 24px 60px rgba(10,30,70,.28);max-width:320px;width:100%}
+.modal-box img{width:192px;height:192px;border:1px solid var(--line);border-radius:10px;display:block;margin:0 auto}
+.modal-box strong{display:block;font-size:16px;color:var(--ink);margin-top:16px}
+.modal-box span{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.modal-x{position:absolute;right:12px;top:10px;width:30px;height:30px;border:0;background:#F2F5FA;border-radius:50%;font-size:20px;line-height:1;color:var(--sub);cursor:pointer}
+.modal-x:hover{background:#E6EDF8;color:var(--ink)}
+
+footer{background:linear-gradient(135deg,#162844,#1E3A68);color:#B4C1D6;padding:64px 0 28px;font-size:14px;line-height:2}
+footer .f{display:grid;grid-template-columns:1.25fr .95fr 1.35fr;gap:48px;padding-bottom:42px;border-bottom:1px solid rgba(255,255,255,.12);align-items:start}
+footer .f b{display:block;color:#fff;font-size:15px;font-weight:600;letter-spacing:.2px;margin-bottom:12px}
+footer .f-brand > .f-id{display:inline-block;color:#9DC5FF;margin-bottom:2px;position:relative;cursor:pointer;border-bottom:1px dashed rgba(157,197,255,.45)}
+footer .f-brand > .f-id:hover,footer .f-brand > .f-id:focus{color:#fff}
+footer .f-brand .qr-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:158px;padding:10px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(8,24,58,.28);opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s;z-index:30;text-align:center;line-height:1.4}
+footer .f-brand > .f-id:hover .qr-pop,footer .f-brand > .f-id:focus .qr-pop{opacity:1;visibility:visible;transform:translateY(0)}
+.qr-pop img{width:128px;height:128px;display:block;margin:0 auto;border-radius:6px;border:1px solid var(--line)}
+footer .f-brand .qr-pop b{display:block;font-size:12px;color:var(--ink);margin:7px 0 0;font-weight:600}
+footer .f-brand p,footer .f-note p{margin:0}
+footer .f-links{width:max-content}
+footer .f-links-row{display:flex;gap:14px;flex-wrap:wrap;line-height:2}
+footer .f-links-row + .f-links-row{justify-content:flex-start}
+footer .f-links a{color:#B4C1D6;transition:color .15s;white-space:nowrap}
+footer .f-links a:hover{color:#fff}
+footer .f-bottom{padding-top:22px;color:#9FB2CE;font-size:13px;text-align:center;letter-spacing:.2px}
+footer strong{color:#fff;font-weight:600}
+footer a{color:#9DC5FF}
+
+@media(max-width:860px){
+  .hd{grid-template-columns:1fr auto;height:66px}
+  .hd-act{display:none}
+  nav{justify-self:end;gap:18px;font-size:13.5px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  .hd{height:70px}
+  .brand{font-size:16px;gap:10px}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  .tool-brand img{width:60px;height:60px}
+  .hero-grid,.grid,.fn-grid,.two{grid-template-columns:1fr}
+  .hero{padding:58px 0 52px}
+  .hero-side{display:none}
+  .hero h1{font-size:32px;letter-spacing:-.6px}
+  section{padding:56px 0}
+  .sec-head h2{font-size:24px}
+  nav{gap:12px;font-size:13px}
+  nav a:nth-child(2),nav a:nth-child(5){display:none}
+  .cat-cover{height:156px}
+  .picks-layout{grid-template-columns:1fr;gap:12px}
+  .tag-rail{position:static;display:flex;gap:6px;overflow-x:auto;padding:9px;-webkit-overflow-scrolling:touch}
+  .rail-title{display:none}
+  .tag{width:auto;white-space:nowrap;flex:none;padding:8px 12px}
+  .picks{padding:4px 16px}
+  .pick-grid{grid-template-columns:1fr;gap:12px}
+  .tool,.panel{padding:24px}
+  .qr-inline img{margin:0 auto}
+  .fn-wrap{padding:12px}
+  footer{padding:48px 0 22px}
+  footer .f{grid-template-columns:1fr;gap:28px;padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;transform:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-  <h1>心考笔记</h1>
-  <p class="sub">心理咨询师考证陪伴 · 备考经验与练习工具</p >
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#top"><img src="../assets/avatar.png" alt="心考笔记头像" width="36" height="36"><span>心考笔记<small>公众号 xkbiji</small></span></a>
+    <nav aria-label="页面导航"><a href="#columns">栏目</a><a href="#picks">精选文章</a><a href="#tool">刷题工具</a><a href="#about">关于我</a><a href="#consult">咨询与合作</a></nav>
+    <div class="hd-act"><button class="btn btn-outline" type="button" id="hd-follow">关注公众号</button></div>
+  </div>
+</header>
 
-  <a class="card" href=" ">
-    <b>心考刷题</b>
-    <span>知识点带背、错题与解析</span>
-  </a >
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">心理咨询师备考 · 一个同行者的笔记</span>
+      <h1>一边备考，一边把心理学<br>变成自己的东西</h1>
+      <p>我是 Krska。这里记录考证干货、知识点带背、人物心理分析与真实的备考过程；配套「心考刷题」小程序，章节练习、模拟卷、错题本分章管理。不谈治愈，不做诊断，只把书读薄、把题刷透。</p>
+      <div class="hero-btns">
+        <a class="btn btn-main" href="#columns">看 6 个栏目</a>
+        <a class="btn btn-ghost" href="#tool">获取心考刷题</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="gzh-hover" tabindex="0" aria-label="悬停或聚焦显示公众号关注二维码">
+        <img class="gzh-icon" src="../assets/heart-white.png" alt="心考笔记图标" width="224" height="224">
+        <div class="gzh-pop">
+          <img src="../assets/gzh-qr.jpg" alt="心考笔记公众号关注二维码" width="116" height="116">
+          <strong>微信扫码关注</strong>
+          <span>公众号「心考笔记」xkbiji</span>
+        </div>
+      </div>
+      <div class="id">公众号 <strong>xkbiji</strong> · 心考笔记</div>
+    </div>
+  </div>
+</div>
 
-  <a class="card soon" href="./lvkao/">
-    <b>律考刷题<em>即将上线</em></b>
-    <span>法律职业资格考试 · 题库筹备中</span>
-  </a >
+<section id="columns">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>合集栏目整理</h2><p>按公众号合集整理，点「前往合集」直达微信阅读。</p></div><span class="sec-count">6 个栏目</span></div>
+    <div class="grid" id="columns-grid"></div>
+  </div>
+</section>
 
-  <footer>© 心考笔记 · 公众号同名</footer>
+<section id="picks">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>精选文章</h2><p>点「更多」展开其余内容，点图片或标题直达公众号原文。</p></div></div>
+    <div class="picks-layout">
+      <aside class="tag-rail" id="tag-rail" aria-label="选择合集标签"></aside>
+      <div class="picks" id="pick-groups"></div>
+    </div>
+    <noscript><p class="notice">当前浏览器未启用脚本，栏目与精选文章暂无法加载；请开启 JavaScript 或直接访问公众号「心考笔记」（xkbiji）。</p></noscript>
+  </div>
+</section>
+
+<section id="tool" style="padding-top:0">
+  <div class="wrap">
+    <div class="tool">
+      <div class="tool-top">
+        <div class="tool-brand"><img src="../assets/avatar.png" alt="心考刷题产品标识" width="72" height="72"><div><h3>配套工具：心考刷题</h3><p>把题库按章节整理出来，自己刷、自己复盘；进度随时可查可管。</p></div></div>
+        <a class="btn btn-main" href="#entry">看进入方式</a>
+      </div>
+      <div class="fn-wrap">
+        <div class="fn-grid">
+          <div class="fn"><b>章节练习</b><span>基础理论、咨询实务按章节刷，题目带解析</span></div>
+          <div class="fn"><b>模拟卷</b><span>完整卷限时计时、客观计分、出成绩单</span></div>
+          <div class="fn"><b>错题本</b><span>做错自动收录，重新做对一次就自动移出</span></div>
+          <div class="fn"><b>收藏</b><span>标记反复要看的题，随时回看</span></div>
+          <div class="fn"><b>学习报告</b><span>每章正确率曲线，看得见自己的进步</span></div>
+          <div class="fn"><b>段位成就</b><span>累计答对升级段位，解锁连对、通关等成就</span></div>
+        </div>
+      </div>
+      <div class="entry" id="entry">
+        <div><strong>进入方式：关注公众号「心考笔记」（xkbiji）→ 回复【刷题】</strong><br><span>或点公众号底部菜单「开始刷题 → 章节练习」。微信外链不能直接打开小程序，所以这里用关键词引导，不放失效链接。</span></div>
+        <a class="btn btn-ghost" href="https://mp.weixin.qq.com/s/IxptcpMuPhkWehaAz6BGOQ" target="_blank" rel="noopener">先去公众号 →</a>
+      </div>
+      <div class="entry entry-sub" id="whitelist-entry">
+        <div><strong>申请白名单 / 激活码</strong><br><span id="whitelist-note"></span></div>
+        <a class="btn btn-main" id="whitelist-btn" href="https://fmfbvi4z.jsjform.com/f/r9LNh2" target="_blank" rel="noopener">填写申请表 →</a>
+      </div>
+      <div class="entry entry-sub qr-inline" id="whitelist-qr">
+        <div><strong>或微信扫码申请</strong><br><span>用微信扫右侧二维码，填写「心考刷题小程序｜激活码申请」；提交后 1–3 个工作日通过微信告知结果。</span></div>
+        <img src="../assets/whitelist-qr.png" alt="心考刷题小程序激活码申请二维码" decoding="sync" width="112" height="112">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>关于我</h2><p>写「心考笔记」的人，是 Krska。</p></div>
+    <div class="two">
+      <div class="panel">
+        <h3>从团队管理，转向心理学</h3>
+        <p>本科工科、硕士工商管理，毕业后在互联网大厂做团队管理。做到后面发现，最难的部分从来不是流程和目标，而是人——管理能解决「怎么做」，解决不了「为什么」。</p>
+        <ul>
+          <li><strong>行业身份</strong>：上海市心理学会应用心理委员会会员（2025 年加入）；2026 年 9 月作为会员代表参加上海市心理学会学术年会；美国心理学会（APA）会员。</li>
+          <li><strong>系统学习</strong>：中科院心理所心理咨询基础合格证（项目已停运，存量证书仍有效）、多伦多大学与上海交大《当代应用心理学》、宾夕法尼亚大学 Seligman 团队积极心理学专项课程等。</li>
+          <li><strong>现在在做</strong>：写「心考笔记」、维护「心考刷题」、在松果倾诉与心能云接个案（情绪、亲密关系、职场压力、原生家庭方向）。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>关于这个号</h3>
+        <p>「心考笔记」记录的是真实的备考经验、考点拆解、知识点带背与考试资讯，每周更新。所有文章仅供科普与经验分享。</p>
+        <ul class="kv-list">
+          <li>公众号 ID：<strong>xkbiji</strong></li>
+          <li>后台回复 <strong>【刷题】</strong>：获取心考刷题入口</li>
+          <li>后台回复 <strong>【资料】</strong>：获取考纲与备考资料</li>
+          <li>后台回复 <strong>【咨询】</strong>：获取联系方式与预约说明</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consult" class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>咨询与合作</h2><p>如果你愿意，也可以从「读文章」走到「聊一聊」。</p></div>
+    <div class="two">
+      <div class="panel">
+        <h3>咨询怎么找</h3>
+        <ul>
+          <li><strong>松果倾诉 / 心能云</strong>：搜索我的主页，查看介绍与预约方式。</li>
+          <li><strong>公众号</strong>：关注 <strong>xkbiji</strong> 后回复 <strong>【咨询】</strong>，获取联系方式与预约说明。</li>
+          <li><strong>在线预约</strong>：填写「心理咨询预约表」并提交，我会尽快联系你确认。</li>
+        </ul>
+        <p style="margin-top:14px">咨询前我会先做一次视频或语音沟通，确认彼此是否匹配——不合适我会直接建议你换一位，这比硬接下来对双方都好。</p>
+        <div class="notice"><strong>边界说明</strong>：不做诊断、不开药，不承诺「一次就治好」，不做危机干预；如有伤害自己或他人的想法，请第一时间联系专业援助热线或前往医院急诊。咨询费用只私聊说明，这里不挂价目表。</div>
+      </div>
+      <div class="panel qr">
+        <img src="../assets/consult-qr.png" alt="心理咨询预约表二维码" decoding="sync" width="148" height="148">
+        <p>扫码填写心理咨询预约表</p>
+        <a class="btn btn-ghost" id="consult-btn" href="https://fmfbvi4z.jsjform.com/f/OOlkMp" target="_blank" rel="noopener">在线填写 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f">
+    <div class="f-brand"><b>心考笔记</b><p><span class="f-id" id="footer-id" tabindex="0" role="button" aria-label="查看公众号关注二维码">公众号 xkbiji<span class="qr-pop"><img src="../assets/gzh-qr.jpg" alt="心考笔记公众号二维码" decoding="sync" width="128" height="128"><b>微信扫码关注「心考笔记」</b></span></span> · 心理咨询师备考陪伴</p><p>备考经验 · 考点拆解 · 考试资讯</p></div>
+    <div class="f-links"><b>快速导航</b><div class="f-links-row"><a href="#columns">栏目</a><a href="#picks">精选文章</a><a href="#tool">刷题工具</a></div><div class="f-links-row"><a href="#about">关于我</a><a href="#consult">咨询与合作</a></div></div>
+    <div class="f-note"><b>内容说明</b><p>仅供科普与经验分享，不构成诊断、治疗建议。<br>题目均为学习参考用模拟题，不对任何结果作承诺。</p></div>
+  </div>
+  <div class="wrap f-bottom">© 2026 心考笔记 版权所有 · 公众号 xkbiji</div>
+</footer>
+
+<div class="modal" id="follow-modal" role="dialog" aria-modal="true" aria-label="关注公众号" hidden>
+  <div class="modal-mask" data-close></div>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="关闭">×</button>
+    <img src="../assets/gzh-qr.jpg" alt="心考笔记公众号关注二维码" width="192" height="192" decoding="sync">
+    <strong>微信扫码关注「心考笔记」</strong>
+    <span>公众号 ID：xkbiji</span>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.XINKAO_DATA;
+  if(!D){ return; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+  function renderColumns(){
+    var html = D.columns.map(function(c){
+      var cover = c.cover
+        ? '<div class="cat-cover"><img src="' + esc(c.cover) + '" alt="' + esc(c.coverAlt || (c.title + '合集封面')) + '" decoding="sync"></div>'
+        : '<div class="cat-cover cat-plain"><span>' + esc(c.no) + '</span></div>';
+      var u = c.albumUrl;
+      var foot = u
+        ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">前往合集 →</a>'
+        : '<span>在公众号内连读</span>';
+      return '<article class="cat">' + cover +
+        '<div class="cat-body"><h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p>' +
+        '<div class="cat-foot"><span>公众号合集 · ' + esc(c.count) + ' 篇</span>' + foot + '</div></div></article>';
+    }).join('');
+    document.getElementById('columns-grid').innerHTML = html;
+  }
+  var activeCat = '全部';
+  var enterDir = 'down'; // 从上往下选/浏览 → 从右往左飞入；从下往上 → 从左往右飞入
+  function catIndex(cat){
+    var btns = document.querySelectorAll('#tag-rail button.tag');
+    for(var i = 0; i < btns.length; i++){
+      if(btns[i].getAttribute('data-cat') === cat){ return i; }
+    }
+    return -1;
+  }
+  function setActiveCat(cat){
+    if(cat === activeCat){ return; }
+    var oldIdx = catIndex(activeCat), newIdx = catIndex(cat);
+    if(oldIdx >= 0 && newIdx >= 0 && newIdx !== oldIdx){
+      enterDir = newIdx > oldIdx ? 'down' : 'up';
+    }
+    activeCat = cat;
+    var rail = document.getElementById('tag-rail');
+    Array.prototype.forEach.call(rail.querySelectorAll('button.tag'), function(b){
+      var on = b.getAttribute('data-cat') === cat;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    renderPickGroups();
+  }
+  function renderTagRail(){
+    var cols = D.columns || [];
+    var total = (D.picksByColumn || []).reduce(function(n, g){ return n + (g.items || []).length; }, 0);
+    var html = '<div class="rail-title">按合集浏览</div>' +
+      '<button type="button" class="tag' + (activeCat === '全部' ? ' active' : '') + '" data-cat="全部" aria-pressed="' + (activeCat === '全部') + '">全部精选<em>' + total + '</em></button>' +
+      cols.map(function(c){
+        var on = activeCat === c.title;
+        return '<button type="button" class="tag' + (on ? ' active' : '') + '" data-cat="' + esc(c.title) + '" aria-pressed="' + on + '">' + esc(c.title) + '<em>' + esc(c.count) + '</em></button>';
+      }).join('');
+    var rail = document.getElementById('tag-rail');
+    rail.innerHTML = html;
+    rail.onmouseover = function(e){
+      var btn = e.target.closest('button.tag');
+      if(btn){ setActiveCat(btn.getAttribute('data-cat')); }
+    };
+    rail.onclick = function(e){
+      var btn = e.target.closest('button.tag');
+      if(btn){ setActiveCat(btn.getAttribute('data-cat')); }
+    };
+    rail.onfocusin = function(e){
+      var btn = e.target.closest('button.tag');
+      if(btn){ setActiveCat(btn.getAttribute('data-cat')); }
+    };
+  }
+  var pickObserver = null;
+  function flyCard(card, i){
+    if(!card || !card.parentNode){ return; }
+    var side = enterDir === 'up' ? 'from-left' : 'from-right';
+    if(card._flyDone){ card.removeEventListener('animationend', card._flyDone); }
+    card.classList.remove('fly-in', 'from-left', 'from-right');
+    card.style.animationDelay = '0s';
+    card.classList.add(side, 'fly-in');
+    function done(ev){
+      if(ev && ev.target !== card){ return; }
+      card.removeEventListener('animationend', done);
+      card._flyDone = null;
+      card.classList.remove('fly-in', 'from-left', 'from-right');
+      card.style.animationDelay = '';
+    }
+    card._flyDone = done;
+    card.addEventListener('animationend', done);
+  }
+  function animatePicks(){
+    if(pickObserver){ pickObserver.disconnect(); }
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.pgroup'));
+    if(!('IntersectionObserver' in window)){
+      groups.forEach(function(g){
+        Array.prototype.forEach.call(g.querySelectorAll('.pick:not([hidden])'), flyCard);
+      });
+      return;
+    }
+    pickObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting){ return; }
+        Array.prototype.forEach.call(en.target.querySelectorAll('.pick:not([hidden])'), flyCard);
+        pickObserver.unobserve(en.target);
+      });
+    }, {threshold:0.04});
+    groups.forEach(function(g){ pickObserver.observe(g); });
+  }
+  function renderPickGroups(){
+    var cols = D.columns || [];
+    var groups = (D.picksByColumn || []).filter(function(g){ return activeCat === '全部' || g.title === activeCat; });
+    var html = groups.map(function(g, gi){
+      var col = cols.filter(function(c){ return c.title === g.title; })[0] || {};
+      var items = g.items || [];
+      var rows = items.map(function(p, pi){
+        var cover = p.cover || (col.cover || '../assets/cat-renwu.png');
+        var u = esc(p.url);
+        return '<article class="pick"' + (pi >= 2 ? ' hidden data-extra="1"' : '') +
+          ' data-title="' + esc(p.title) + '" data-summary="' + esc(p.summary || '') + '" data-cover="' + esc(cover) + '">' +
+          '<a class="pick-img" href="' + u + '" target="_blank" rel="noopener"><img src="' + esc(cover) + '" alt="' + esc(p.title) + '" decoding="sync"></a>' +
+          '<div class="pick-info"><span class="k">' + esc(g.title) + '</span>' +
+          '<span class="t"><a href="' + u + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></span>' +
+          (p.summary ? '<p class="s">' + esc(p.summary) + '</p>' : '') +
+          '<a class="go" href="' + u + '" target="_blank" rel="noopener">公众号原文 →</a></div></article>';
+      }).join('');
+      var more = items.length > 2
+        ? '<button type="button" class="more" data-gi="' + gi + '" aria-expanded="false">更多 ' + (items.length - 2) + ' 篇 ▾</button>'
+        : '';
+      return '<article class="pgroup"><div class="pg-head"><h3><span class="pg-no">' + esc(col.no || '') + '</span>' + esc(g.title) + '</h3>' +
+        '<span class="pg-meta">公众号合集 · 共 ' + esc(col.count != null ? col.count : items.length) + ' 篇</span></div>' +
+        '<div class="pick-grid">' + rows + '</div>' + more + '</article>';
+    }).join('');
+    var box = document.getElementById('pick-groups');
+    box.innerHTML = html;
+    box.onclick = function(e){
+      var btn = e.target.closest('button.more');
+      if(!btn){ return; }
+      var extras = btn.closest('.pgroup').querySelectorAll('.pick[data-extra]');
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      Array.prototype.forEach.call(extras, function(el){ el.hidden = open; });
+      if(!open){
+        Array.prototype.forEach.call(extras, function(el, k){ flyCard(el, 2 + k); });
+      }
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.textContent = open ? ('更多 ' + extras.length + ' 篇 ▾') : '收起 ▴';
+    };
+    animatePicks();
+  }
+  var lastScrollY = window.pageYOffset || 0;
+  window.addEventListener('scroll', function(){
+    var y = window.pageYOffset || 0;
+    if(Math.abs(y - lastScrollY) > 2){
+      enterDir = y > lastScrollY ? 'down' : 'up';
+      lastScrollY = y;
+    }
+  }, {passive:true});
+  function renderForms(){
+    var F = D.forms || {};
+    if(F.consult){
+      var cb = document.getElementById('consult-btn');
+      if(cb){ cb.href = F.consult.url; }
+    }
+    if(F.whitelist){
+      var wb = document.getElementById('whitelist-btn');
+      var wn = document.getElementById('whitelist-note');
+      if(wb){ wb.href = F.whitelist.url; }
+      if(wn){ wn.textContent = '小程序启用受控访问，请在微信内填写申请表（请勿提交虚假信息）；审核结果 1–3 工作日通过微信告知，通过后即可刷题。'; }
+    }
+  }
+  function revealAboutPanels(){
+    var box = document.querySelector('#about .two');
+    if(!box || !('IntersectionObserver' in window)){ return; }
+    var panels = Array.prototype.slice.call(box.querySelectorAll('.panel'));
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting){ return; }
+        panels.forEach(function(p, i){
+          p.style.animationDelay = (i * 0.12) + 's';
+          p.classList.add('reveal');
+          p.addEventListener('animationend', function(){
+            p.classList.remove('reveal');
+            p.style.animationDelay = '';
+          }, {once:true});
+        });
+        io.unobserve(en.target);
+      });
+    }, {threshold:0.12});
+    io.observe(box);
+  }
+  renderColumns();
+  renderTagRail();
+  renderPickGroups();
+  renderForms();
+  revealAboutPanels();
+
+  var modal = document.getElementById('follow-modal');
+  var followBtn = document.getElementById('hd-follow');
+  function closeModal(){ if(modal){ modal.hidden = true; } }
+  if(followBtn && modal){
+    followBtn.addEventListener('click', function(){ modal.hidden = false; });
+    modal.addEventListener('click', function(e){
+      if(e.target.hasAttribute('data-close')){ closeModal(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !modal.hidden){ closeModal(); }
+    });
+    var footerId = document.getElementById('footer-id');
+    if(footerId){
+      footerId.addEventListener('click', function(){ modal.hidden = false; });
+      footerId.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); modal.hidden = false; }
+      });
+    }
+  }
+})();
+</script>
 </body>
 </html>
